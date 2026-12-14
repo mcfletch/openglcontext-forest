@@ -28,7 +28,7 @@ dependencies = [
     "OpenGLContext[glfw,gltf]>=3.0.0a7",
     "numpy>=2.0",
     "pillow",
-    "PyOpenGL>=4.0.0a8",
+    "PyOpenGL>=4.0.0",
 ]
 
 [project.optional-dependencies]

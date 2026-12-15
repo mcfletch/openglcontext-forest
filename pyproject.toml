@@ -180,6 +180,8 @@ env_list = ["py310", "py311", "py312", "py313", "py314"]
 
 [tool.tox.env_run_base]
 extras = ["test"]
+# The art is read from the checkout; the wheel carries none of it.
+package = "editable"
 # OpenGLContext and the stack under it publish pre-release versions, which pip
 # skips by default; without this the resolver reports them "not available".
 pip_pre = true

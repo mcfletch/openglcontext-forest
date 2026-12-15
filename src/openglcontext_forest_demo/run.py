@@ -77,9 +77,10 @@ from OpenGLContext.loaders import cc0
 from OpenGLContext.move import modes as movemodes
 from OpenGLContext.move.navigationdefinition import Navigation
 from OpenGLContext.move.terrainwalk import TerrainWalkMixin
+from OpenGLContext.physics.settings import definition_for
 from OpenGLContext.ui import bindings, settings
 
-from openglcontext_forest_demo import collector, content, menu
+from openglcontext_forest_demo import collector, content, menu, trunks
 from openglcontext_forest_demo import quality as qual
 from openglcontext_forest_demo.boulders import Boulders
 from openglcontext_forest_demo.config import (
@@ -190,6 +191,8 @@ class Forest(TerrainWalkMixin, Context):
         # Walk: the avatar stands on the height field, is blocked by the trunks,
         # and streams the vegetation as it moves.  After the camera is placed,
         # because that is where the avatar is stood up.
+        self.contextDefinition.physics = trunks.room_for(
+            definition_for(self), len(scene.collider_pos))
         self.init_walk(scene.ground, scene.collider_pos, scene.collider_radius)
         # The rocks are made as the walker nears them, so what stops the walker comes from
         # the field rather than from the fixed trunk table.

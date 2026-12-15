@@ -68,7 +68,7 @@ from typing import Any
 import numpy as np
 
 os.environ.setdefault("OPENGLCONTEXT_RENDERER", "pbr")
-from OpenGLContext import gcpacing, quaternion
+from OpenGLContext import quaternion
 from OpenGLContext.contentpacks import application
 from OpenGLContext.contentpacks.store import CONTENT_OVERRIDE
 from OpenGLContext.context import Context
@@ -79,7 +79,7 @@ from OpenGLContext.move.navigationdefinition import Navigation
 from OpenGLContext.move.terrainwalk import TerrainWalkMixin
 from OpenGLContext.ui import bindings, settings
 
-from openglcontext_forest_demo import content, menu
+from openglcontext_forest_demo import collector, content, menu
 from openglcontext_forest_demo import quality as qual
 from openglcontext_forest_demo.boulders import Boulders
 from openglcontext_forest_demo.config import (
@@ -219,8 +219,7 @@ class Forest(TerrainWalkMixin, Context):
         # no rebuild.  'auto' starts at high and lets OnDraw's frame-rate measure
         # step it down to what the GPU holds; high/medium/low freeze the choice.
         # F8 cycles it by hand.
-        # The program's long-lived objects are put out of the collector's reach once 120 frames are drawn, and full collections made rare.
-        self._gc_pacing = gcpacing.Pacing(settle=120)
+        self._pace_collector = collector.frame_pacer()
         self._quality = 'medium'
         self._auto: Any = None
         #: When the last timed frame began, while auto-quality is measuring.
@@ -342,7 +341,7 @@ class Forest(TerrainWalkMixin, Context):
             except Exception:  # noqa: BLE001, S110 -- best-effort re-center; never crash the draw
                 pass
         r = super().OnDraw(*a, **k)
-        self._gc_pacing.frame()
+        self._pace_collector()
         if self._auto is not None:
             now = time.perf_counter()
             if self._frame_t is not None:
